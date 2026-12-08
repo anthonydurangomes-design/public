@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talleres Gomes · Taller mecánico en Petrer</title>
+<meta name="claude:search" content="Web de un taller mecánico de coches en Petrer, Alicante. Muestra si el taller está abierto ahora, el horario, el precio de la hora de mano de obra, los servicios y un formulario para pedir cita por WhatsApp. Diseño sobrio en negro y naranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f4; --surface:#fff; --ink:#0a0a0a; --muted:#66665f; --line:#e2e2de;
+  --brand:#0a0a0a; --on-brand:#ffffff; --accent:#ff6a13; --emerald:#0a0a0a; --ok:#1f7a4d; --closed:#c2412d;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0a0a; --surface:#141414; --ink:#f2f2ef; --muted:#9a9a93; --line:#262624;
+    --brand:#0a0a0a; --emerald:#ffffff; --on-brand:#ffffff; --ok:#4cc38a; --closed:#e8806f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0a0a; --surface:#141414; --ink:#f2f2ef; --muted:#9a9a93; --line:#262624;
+  --brand:#0a0a0a; --emerald:#ffffff; --on-brand:#ffffff; --ok:#4cc38a; --closed:#e8806f; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:1.5rem}
+
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.logo{font:700 1.25rem var(--display);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo i{width:.9rem;height:.9rem;background:var(--accent);border-radius:50%;display:block}
+nav a{font-size:.95rem;text-decoration:none;color:var(--muted);margin-left:1.5rem}
+nav a:hover{color:var(--ink)}
+@media(max-width:560px){nav a.opt{display:none}}
+
+/* hero */
+.hero{background:var(--brand);color:var(--on-brand);border-radius:6px;border-top:6px solid var(--accent);padding:clamp(3.5rem,9vw,7rem) 1.5rem;margin-top:.5rem;text-align:center}
+.status{display:inline-flex;align-items:center;gap:.6rem;font-size:.95rem;margin-bottom:1.5rem;color:rgba(255,255,255,.8)}
+.dot{width:.65rem;height:.65rem;border-radius:50%;background:#999}
+.status[data-open="1"] .dot{background:#4cc38a;box-shadow:0 0 0 0 rgba(76,195,138,.6);animation:pulse 2s infinite}
+.status[data-open="0"] .dot{background:#e8806f}
+@keyframes pulse{70%{box-shadow:0 0 0 .6rem rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+.hero h1{font-size:clamp(3rem,12vw,7.5rem);max-width:none;letter-spacing:-.035em}
+.hero p{max-width:44ch;margin:1.5rem auto 2.25rem;opacity:.8;font-size:1.1rem}
+.panel{border:1px solid rgba(255,255,255,.2);border-radius:4px}
+.panel div{padding:1.1rem 1.4rem;border-bottom:1px solid rgba(255,255,255,.2)}
+.panel div:last-child{border-bottom:0}
+.panel dt{font-size:.85rem;opacity:.65}
+.panel dd{margin:.2rem 0 0;font:500 1.2rem/1.35 var(--display)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:6px;font:500 1rem var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:#1a1600}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:var(--on-brand)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+section{padding:clamp(3.5rem,8vw,6rem) 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+
+/* horario */
+.hours{list-style:none;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.hours li span:last-child{text-align:right;color:var(--muted)}
+.hours li.today{font-weight:500}
+.hours li.today span:last-child{color:var(--ink)}
+.hours li.today span:first-child::after{content:"hoy";margin-left:.6rem;font-size:.8rem;background:var(--accent);color:#1a1600;padding:.1rem .5rem;border-radius:3px}
+
+/* precio */
+.price{background:var(--surface);border-radius:8px;padding:2rem;border:1px solid var(--line)}
+.price .num{color:var(--emerald);font:700 clamp(3rem,8vw,4.5rem)/1 var(--display);letter-spacing:-.03em}
+.price .num small{font-size:1.25rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:.25rem}
+.price p{color:var(--muted);margin-top:1rem}
+
+/* servicios */
+.services{list-style:none;padding:0;columns:2;column-gap:clamp(2rem,6vw,5rem)}
+.services li{break-inside:avoid;padding:1rem 0;border-bottom:1px solid var(--line);font-weight:500}
+.services li span{display:block;font-weight:400;color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.services{columns:1}}
+
+/* cita */
+.book{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:clamp(1.5rem,4vw,3rem)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
+@media(max-width:640px){.fields{grid-template-columns:1fr}}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:.35rem}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:.75rem .9rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+.full{grid-column:1/-1}
+.wa{background:#1f9d55;color:#fff;border:0}
+.wa:hover{background:#188a49}
+.hint{font-size:.9rem;color:var(--muted);margin-top:1rem}
+
+/* contacto */
+.addr{font:500 1.5rem/1.3 var(--display);margin-bottom:1rem}
+.contact a.link{display:block;padding:.6rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+.contact a.link:hover{color:var(--brand)}
+footer{padding:4rem 0 3rem;color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><i></i>Talleres Gomes</a>
+    <nav><a class="opt" href="#horario">Horario</a><a class="opt" href="#servicios">Servicios</a><a href="#cita">Pedir cita</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="status" id="status" data-open=""><span class="dot"></span><span id="statusText">Comprobando horario…</span></div>
+    <h1>Talleres Gomes</h1>
+    <p>Taller mecánico en Petrer. Diagnóstico claro y presupuesto antes de empezar.</p>
+    <div class="btns">
+      <a class="btn primary" href="#cita">Pedir cita</a>
+      <a class="btn ghost" id="callBtn" href="#">Llamar al taller</a>
+    </div>
+  </div>
+
+  <section id="ventajas">
+    <h2>Lo que más molesta de un taller, aquí no pasa</h2>
+    <ul class="services">
+      <li>Tu coche no pasa días parado porque sí<span>Te damos un plazo realista al recibirlo y te avisamos si cambia. Nada de dejarlo aparcado esperando.</span></li>
+      <li>Sin sorpresas en el presupuesto<span>Te decimos el precio antes de tocar nada. Si aparece algo más, te llamamos y decides tú.</span></li>
+      <li>Te explicamos qué tiene tu coche<span>En lenguaje normal y, si quieres, te enseñamos la pieza que hemos cambiado.</span></li>
+      <li>Solo lo que hace falta<span>Arreglamos lo necesario, sin añadir extras para subir la factura.</span></li>
+      <li>Te avisamos cuando está listo<span>Por WhatsApp, sin que tengas que llamar tú para preguntar.</span></li>
+      <li>Precio de la hora a la vista<span>Está publicado en esta página, sin tener que preguntar.</span></li>
+    </ul>
+  </section>
+
+  <section id="horario">
+    <div class="two">
+      <div>
+        <h2>Horario</h2>
+        <ul class="hours" id="hours"></ul>
+      </div>
+      <div>
+        <h2>Precio de la hora</h2>
+        <div class="price">
+          <div class="num"><span id="rate">38</span> €<small>/ hora</small></div>
+          <p>Mano de obra, IVA incluido. Las piezas se presupuestan aparte y no empezamos ninguna reparación sin tu visto bueno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <h2>Qué hacemos</h2>
+    <ul class="services">
+      <li>Mecánica general<span>Averías, ruidos, pérdidas y puesta a punto.</span></li>
+      <li>Aceite y filtros<span>Mantenimiento según el libro de tu coche.</span></li>
+      <li>Frenos y suspensión<span>Pastillas, discos, amortiguadores.</span></li>
+      <li>Diagnosis electrónica<span>Testigos encendidos y fallos de centralita.</span></li>
+      <li>Preparación para la ITV<span>Revisamos lo que mira la inspección.</span></li>
+      <li>Aire acondicionado<span>Carga, revisión y reparación.</span></li>
+    </ul>
+  </section>
+
+  <section id="cita">
+    <div class="book">
+      <h2 style="margin-bottom:.5rem">Pide tu cita por WhatsApp</h2>
+      <p style="color:var(--muted)">Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.</p>
+      <div class="fields">
+        <div><label for="name">Tu nombre</label><input id="name" autocomplete="name"></div>
+        <div><label for="car">Coche (marca y modelo)</label><input id="car" placeholder="Ej. Seat León 2015"></div>
+        <div><label for="service">Qué necesitas</label>
+          <select id="service">
+            <option>Mecánica general</option><option>Cambio de aceite y filtros</option><option>Frenos y suspensión</option>
+            <option>Diagnosis electrónica</option><option>Preparación para la ITV</option><option>Aire acondicionado</option><option>Otro / no lo sé</option>
+          </select></div>
+        <div><label for="day">Día preferido</label><input id="day" type="date"></div>
+        <div class="full"><label for="note">Cuéntanos qué le pasa (opcional)</label><textarea id="note" rows="3"></textarea></div>
+      </div>
+      <button class="btn wa" id="send" type="button">Enviar por WhatsApp</button>
+      <p class="hint">Te confirmaremos la hora por el mismo chat.</p>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="two contact">
+      <div>
+        <h2>Dónde estamos</h2>
+        <p class="addr">Carrer Saix, 25A<br>03610 Petrer, Alicante</p>
+        <a class="btn ghost" style="color:var(--ink);border-color:var(--line)" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Carrer+Saix+25A+03610+Petrer+Alicante">Abrir en Google Maps</a>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <a class="link" id="waLink" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="link" id="telLink" href="#">Teléfono</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Talleres Gomes · Petrer, Alicante</footer>
+</div>
+
+<script>
+// ===== EDITA AQUÍ TUS DATOS =====
+const CONFIG = {
+  phone: "34600000000",          // con prefijo, sin + ni espacios
+  phoneDisplay: "600 000 000",
+  rate: 38,                      // precio hora (€)
+  // 0=domingo … 6=sábado. Franjas en formato "HH:MM"
+  hours: {
+    1:[["08:00","20:00"]],
+    2:[["08:00","20:00"]],
+    3:[["08:00","20:00"]],
+    4:[["08:00","20:00"]],
+    5:[["08:00","20:00"]],
+    6:[["08:00","14:00"]], 0:[]
+  }
+};
+// =================================
+const days=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const toMin=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
+const now=()=>{
+  const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value;
+  const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+  return {wd,min:(+g("hour")%24)*60+ +g("minute")};
+};
+const fmt=s=>s.length?s.map(r=>r[0]+" – "+r[1]).join("  ·  "):"Cerrado";
+
+(function init(){
+  const {wd,min}=now();
+  document.getElementById("rate").textContent=CONFIG.rate;
+  document.getElementById("year").textContent=new Date().getFullYear();
+
+  // horario (empieza en lunes)
+  const ul=document.getElementById("hours");
+  [1,2,3,4,5,6,0].forEach(d=>{
+    const li=document.createElement("li");
+    if(d===wd)li.className="today";
+    li.innerHTML="<span>"+days[d]+"</span><span>"+fmt(CONFIG.hours[d])+"</span>";
+    ul.appendChild(li);
+  });
+
+  // estado abierto/cerrado
+  const st=document.getElementById("status"),tx=document.getElementById("statusText");
+  const slots=CONFIG.hours[wd]||[];
+  const cur=slots.find(r=>min>=toMin(r[0])&&min<toMin(r[1]));
+  if(cur){st.dataset.open="1";tx.textContent="Abierto ahora · cerramos a las "+cur[1];}
+  else{
+    st.dataset.open="0";
+    const next=slots.find(r=>toMin(r[0])>min);
+    if(next){tx.textContent="Cerrado · abrimos hoy a las "+next[0];}
+    else{
+      for(let i=1;i<=7;i++){
+        const d=(wd+i)%7,s=CONFIG.hours[d]||[];
+        if(s.length){tx.textContent="Cerrado · abrimos "+(i===1?"mañana":"el "+days[d].toLowerCase())+" a las "+s[0][0];break;}
+      }
+    }
+  }
+
+  // contacto
+  document.getElementById("callBtn").href="tel:+"+CONFIG.phone;
+  const t=document.getElementById("telLink");t.href="tel:+"+CONFIG.phone;t.textContent=CONFIG.phoneDisplay;
+  document.getElementById("waLink").href="https://wa.me/"+CONFIG.phone;
+  document.getElementById("day").min=new Date().toISOString().slice(0,10);
+
+  // WhatsApp
+  document.getElementById("send").addEventListener("click",()=>{
+    const v=id=>document.getElementById(id).value.trim();
+    let msg="Hola, quiero pedir cita en Talleres Gomes.";
+    if(v("name"))msg+="\nNombre: "+v("name");
+    if(v("car"))msg+="\nCoche: "+v("car");
+    msg+="\nServicio: "+v("service");
+    if(v("day")){const[y,m,d]=v("day").split("-");msg+="\nDía preferido: "+d+"/"+m+"/"+y;}
+    if(v("note"))msg+="\nComentario: "+v("note");
+    window.open("https://wa.me/"+CONFIG.phone+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  });
+})();
+</script>
+</body>
+</html>
